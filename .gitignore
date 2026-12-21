@@ -1,0 +1,9 @@
+# Build output
+build/
+build-*/
+
+# Editor and tool cache
+.cache/
+compile_commands.json
+.vscode/
+.idea/
