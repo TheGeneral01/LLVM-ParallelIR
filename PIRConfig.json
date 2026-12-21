@@ -1,7 +1,7 @@
 {
     "_comment" : "A sample file for what features to support in this file regarding advanced configurations for PIR.",
     "_comment2" : "file ignores all non-traditional structure or args.",
-    "ignorePrecision" : "f64",
+    "ignorePrecision" : false,
     "restructureLimits" : {
         "enable" : true,
         "depth" : 4,
