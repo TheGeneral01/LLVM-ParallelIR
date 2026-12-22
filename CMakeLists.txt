@@ -1,17 +1,19 @@
 cmake_minimum_required(VERSION 3.20)
 project(LLVM-ParallelIR LANGUAGES CXX)
 
-# Find the installed LLVM 18. On Ubuntu this comes from the llvm-18-dev package.
+# Find the installed LLVM 23. On Ubuntu this comes from the llvm-23-dev package.
 # LLVM_DIR can be passed to point at another install:
-#   cmake -S . -B build -G Ninja -DLLVM_DIR=/usr/lib/llvm-18/lib/cmake/llvm
+#   cmake -S . -B build -G Ninja -DLLVM_DIR=/usr/lib/llvm-23/lib/cmake/llvm
 # LLVM's CMake package does not declare a compatible version, so check it by hand.
+# Search the LLVM 23 prefix first, so an older LLVM on the system is not picked.
+list(PREPEND CMAKE_PREFIX_PATH "/usr/lib/llvm-23")
 find_package(LLVM REQUIRED CONFIG)
 message(STATUS "Using LLVM ${LLVM_PACKAGE_VERSION} from ${LLVM_DIR}")
-if(NOT LLVM_VERSION_MAJOR EQUAL 18)
-    message(FATAL_ERROR "LLVM-ParallelIR targets LLVM 18, but found LLVM ${LLVM_VERSION_MAJOR}")
+if(NOT LLVM_VERSION_MAJOR EQUAL 23)
+    message(FATAL_ERROR "LLVM-ParallelIR targets LLVM 23, but found LLVM ${LLVM_VERSION_MAJOR}")
 endif()
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -47,7 +49,7 @@ target_compile_options(ParallelIR PRIVATE
     -Wextra
 )
 
-# Ubuntu's clang and opt both use the shared libLLVM-18.so, so the plugin links
+# LLVM 23's clang and opt both use the shared libLLVM-23.so, so the plugin links
 # against the same library. Code and type info are shared, not duplicated.
 target_link_libraries(ParallelIR PRIVATE LLVM)
 
@@ -57,5 +59,5 @@ target_link_libraries(ParallelIR PRIVATE LLVM)
 # main.cpp is the start of a test driver. It is not built yet because it has no
 # main() function. When it does, uncomment this block:
 # ---------------------------------------------------------------------------
-# add_executable(pir-driver main.cpp)
-# target_link_libraries(pir-driver PRIVATE LLVM)
+add_executable(pir-driver main.cpp)
+target_link_libraries(pir-driver PRIVATE LLVM)
