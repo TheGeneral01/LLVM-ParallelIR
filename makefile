@@ -4,7 +4,7 @@ CXX = clang++-23
 CXXFLAGS = -std=c++20 -fexceptions -frtti
 LDLIBS = -lLLVM-23
 
-SRC = main.cpp passInfo.cpp
+SRC = main.cpp passFlagManagement.cpp irParser.cpp
 OUTDIR = tmp
 OUT = test
 
@@ -15,3 +15,6 @@ all: MKFLDR
 
 MKFLDR:
 	mkdir -p $(OUTDIR)
+
+verify:
+	$(CXX) $(CXXFLAGS) verifications/verification.cpp passFlags.cpp $(INCLUDE) $(LDLIBS) -o verify

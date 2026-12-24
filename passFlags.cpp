@@ -1,10 +1,10 @@
-#include "passInfo.hpp"
+#include "passFlags.hpp"
 
 #include <cstdint>
 #include <limits>
 #include <string>
 
-bool fromJSON(
+bool fromJSON( // Required name for LLVM struct matching. (apparently)
     const llvm::json::Value &E,
     restructureLimitsArgs &Out,
     llvm::json::Path path
@@ -40,7 +40,7 @@ bool fromJSON(
     O.mapOptional("restructureLimits", Out.restructLimits);
 }
 
-// Parses with LLVM's json extension.
+// Parses with LLVM's json thing.
 llvm::Expected<compilationArguments> parseConfigFile(std::string filepath) {
     auto File = llvm::MemoryBuffer::getFile(filepath);
     if (std::error_code e = File.getError()) {

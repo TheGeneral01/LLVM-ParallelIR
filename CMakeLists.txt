@@ -31,7 +31,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Add your .cpp files to this target. Do not add main() here.
 # ---------------------------------------------------------------------------
 add_library(ParallelIR MODULE
-    readTree.cpp
+    irParser.cpp
+    passFlagManagement.cpp
 )
 
 target_include_directories(ParallelIR PRIVATE ${LLVM_INCLUDE_DIRS})

@@ -2,7 +2,7 @@
     Module: main.cpp
 
     Author: TheGeneral01
-    Last Updated: 12/20/26
+    Last Updated: 12/22/26
 
     Description: Provides a direct input for LLVM IR, or a link to a .ll file, with
         alternatively a path to a .ll file. Also parses any arguments or references
@@ -10,7 +10,7 @@
 
 /  ================================================================================= */
 
-#include "passInfo.hpp"
+#include "passFlags.hpp"
 
 #include <string>
 #include <vector>

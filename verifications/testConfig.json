@@ -1,0 +1,10 @@
+{
+    "__comment" : "This is a file with all initial values set to defaults. Meant for verifying the file reading system works correctly.",
+    "codeFileName" : "N/A",
+    "ignorePrecision" : false,
+    "restructureLimits" : {
+        "enable" : true,
+        "ignoreOrder" : false,
+        "depth" : 2
+    }
+}
