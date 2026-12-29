@@ -31,8 +31,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Add your .cpp files to this target. Do not add main() here.
 # ---------------------------------------------------------------------------
 add_library(ParallelIR MODULE
-    irParser.cpp
-    passFlagManagement.cpp
+    passFlags.cpp
+    readTree.cpp
 )
 
 target_include_directories(ParallelIR PRIVATE ${LLVM_INCLUDE_DIRS})
@@ -60,5 +60,6 @@ target_link_libraries(ParallelIR PRIVATE LLVM)
 # main.cpp is the start of a test driver. It is not built yet because it has no
 # main() function. When it does, uncomment this block:
 # ---------------------------------------------------------------------------
-add_executable(pir-driver main.cpp)
+add_executable(pir-driver main.cpp passFlags.cpp readTree.cpp)
+target_include_directories(pir-driver PRIVATE ${LLVM_INCLUDE_DIRS})
 target_link_libraries(pir-driver PRIVATE LLVM)

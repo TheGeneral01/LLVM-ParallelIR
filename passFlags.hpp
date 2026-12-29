@@ -14,14 +14,14 @@
 #include <string>
 #include <iostream>
 
-#include "irParser.hpp"
+#include "readTree.hpp"
 
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 
 #include "llvm/Passes/PassBuilder.h"
-#include "llvm/Passes/PassPlugin.h"
+#include "llvm/Plugins/PassPlugin.h"
 
 const static std::string configFilename = "PIRConfig.json";
 
@@ -51,12 +51,6 @@ struct compilationArguments {
  */
 llvm::Expected<compilationArguments> parseConfigFile(std::string filepath);
 
-//struct PIRPass : llvm::PassInfoMixin<PIRPass> {
-//    llvm::PreservedAnalyses run(llvm::Function &F, llvm::FunctionAnalysisManager &) {
-//        
-//    };
-//};
-
 // Main inline for linking the pass.
 extern "C" LLVM_ATTRIBUTE_WEAK ::llvm::PassPluginLibraryInfo llvmGetPassPluginInfo() {
     return {
@@ -68,6 +62,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK ::llvm::PassPluginLibraryInfo llvmGetPassPluginIn
             [](llvm::StringRef Name, llvm::ModulePassManager &MPM,
             llvm::ArrayRef<llvm::PassBuilder::PipelineElement>) {
                 if (Name == "parallel-ir") {
+                    MPM.addPass(PIRPass());
                     return true;
                 }
                 return false;
@@ -75,4 +70,3 @@ extern "C" LLVM_ATTRIBUTE_WEAK ::llvm::PassPluginLibraryInfo llvmGetPassPluginIn
         }
     };
 }
-
